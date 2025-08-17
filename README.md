@@ -51,6 +51,21 @@ nx run dashboard-e2e:e2e --watch
 ```
 
 
+# TLDR
+- dont break de single responsibility principle
+- abstract layers and layers of responsibility
+- dont put business logic inside UI components
+- use facade or adapter patterns, to be able to exchange layers 
+
+- apparently using Nx for monorepos is the best way to do it
+- 
+https://github.com/mgechev
+https://github.com/mgechev/angular-performance-checklist
+
+
+
+
+https://static.frontendmasters.com/resources/2020-11-10-production-angular/production-angular.pdf
 
 NgRx: 
 Actions: just data structure -> object that has a type and a payload. 
@@ -70,8 +85,9 @@ effects: typically where ou put your business logic
 
 
 
-CYPRESS
+CYPRESS for e2e testing 
 
+DEPLOYMENT
 deploy on s3 bucket if SEO is not a problem, otherwise use platform to use SSR like
 vercel heroku, 
 
@@ -92,3 +108,15 @@ If you need to run the images directly without docker-compose, you will need the
 - Once image is built successfully run it with: `docker run --publish 4200:4200 --name fem fem:1.0`
 
 > NOTE: the `-f` flag may be needed when running an image named something other that `Dockerfile`.
+
+https://github.com/mgechev
+https://github.com/mgechev/angular-performance-checklist
+
+
+useful commnads for builds:
+
+    "dep-graph": "nx dep-graph",
+    "build:stats": "ng build --stats-json", 
+    "analyze": "webpack-bundle-analyzer dist/apps/dashboard/stats.json",
+    
+    and build for production: add --prod flag
