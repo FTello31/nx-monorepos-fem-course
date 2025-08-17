@@ -49,3 +49,30 @@ You can have Cypress watch and restart tests on test file changes with this comm
 ```
 nx run dashboard-e2e:e2e --watch
 ```
+
+
+
+NgRx: 
+Actions: just data structure -> object that has a type and a payload. 
+this is what happened and this is what we need to comunicate
+
+facade: all this does is: When something happens it dispatches an action 
+and select data from the store
+  summary:
+  communicating events via actions
+  using store.select we are able to get data back
+
+reducer: listen to an action based on action type and it perform some operation and returns a new state
+we are defining the shape of the state
+there is an adapter that is handling the underlying collection manipulation on your behalf
+
+effects: typically where ou put your business logic
+
+
+
+CYPRESS
+
+deploy on s3 bucket if SEO is not a problem, otherwise use platform to use SSR like
+vercel heroku, 
+
+another possibility is use docker to deploy 
