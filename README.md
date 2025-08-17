@@ -1,5 +1,81 @@
 # Angular Production Course
 
+
+
+# TLDR
+- dont break de single responsibility principle
+- abstract layers and layers of responsibility
+- dont put business logic inside UI components
+- use facade or adapter patterns, to be able to exchange layers 
+
+- apparently using Nx for monorepos is the best way to do it
+
+
+https://github.com/mgechev
+https://github.com/mgechev/angular-performance-checklist
+
+
+
+
+https://static.frontendmasters.com/resources/2020-11-10-production-angular/production-angular.pdf
+
+## NgRx: 
+Actions: just data structure -> object that has a type and a payload. 
+this is what happened and this is what we need to comunicate
+
+facade: all this does is: When something happens it dispatches an action 
+and select data from the store
+  summary:
+  communicating events via actions
+  using store.select we are able to get data back
+
+reducer: listen to an action based on action type and it perform some operation and returns a new state
+we are defining the shape of the state
+there is an adapter that is handling the underlying collection manipulation on your behalf
+
+effects: typically where ou put your business logic
+
+
+
+## CYPRESS 
+for e2e testing 
+
+## DEPLOYMENT
+deploy on s3 bucket if SEO is not a problem, otherwise use platform to use SSR like
+vercel heroku, 
+another possibility is use docker to deploy 
+
+## Docker
+
+To start the application in a docker environment, we set up two Dockerfiles (one for each application, ex. client and api). We compose each of these via the `docker-compose.yaml` file.
+The `Dockerfile` is the main file which contains the image for the client application; `Dockerfile.api` is the image for the api.
+
+- To start the applications with docker-compose, use the following command: `docker-compose up --remove-orphans --build`.
+  - If you need to just start client or api, append the name of what you need to build (ex. `docker-compose up --remove-orphans --build api` if you just need the api).
+- To clean the containers, use the following command: `docker-compose down --rmi local -v --remove-orphans`.
+
+If you need to run the images directly without docker-compose, you will need the following commands:
+
+- First build the image: `docker build --tag fem:1.0 .`
+- Once image is built successfully run it with: `docker run --publish 4200:4200 --name fem fem:1.0`
+
+> NOTE: the `-f` flag may be needed when running an image named something other that `Dockerfile`.
+
+https://github.com/mgechev
+https://github.com/mgechev/angular-performance-checklist
+
+
+useful commnads for builds:
+
+    "dep-graph": "nx dep-graph",
+    "build:stats": "ng build --stats-json", 
+    "analyze": "webpack-bundle-analyzer dist/apps/dashboard/stats.json",
+    
+    and build for production: add --prod flag
+
+
+    
+
 ![Angular Production Course App](apps/dashboard/src/assets/screenshots/app.png)
 
 This is the sample project for the Angular Production course for Frontend Masters. 
@@ -49,74 +125,3 @@ You can have Cypress watch and restart tests on test file changes with this comm
 ```
 nx run dashboard-e2e:e2e --watch
 ```
-
-
-# TLDR
-- dont break de single responsibility principle
-- abstract layers and layers of responsibility
-- dont put business logic inside UI components
-- use facade or adapter patterns, to be able to exchange layers 
-
-- apparently using Nx for monorepos is the best way to do it
-- 
-https://github.com/mgechev
-https://github.com/mgechev/angular-performance-checklist
-
-
-
-
-https://static.frontendmasters.com/resources/2020-11-10-production-angular/production-angular.pdf
-
-NgRx: 
-Actions: just data structure -> object that has a type and a payload. 
-this is what happened and this is what we need to comunicate
-
-facade: all this does is: When something happens it dispatches an action 
-and select data from the store
-  summary:
-  communicating events via actions
-  using store.select we are able to get data back
-
-reducer: listen to an action based on action type and it perform some operation and returns a new state
-we are defining the shape of the state
-there is an adapter that is handling the underlying collection manipulation on your behalf
-
-effects: typically where ou put your business logic
-
-
-
-CYPRESS for e2e testing 
-
-DEPLOYMENT
-deploy on s3 bucket if SEO is not a problem, otherwise use platform to use SSR like
-vercel heroku, 
-
-another possibility is use docker to deploy 
-
-## Docker
-
-To start the application in a docker environment, we set up two Dockerfiles (one for each application, ex. client and api). We compose each of these via the `docker-compose.yaml` file.
-The `Dockerfile` is the main file which contains the image for the client application; `Dockerfile.api` is the image for the api.
-
-- To start the applications with docker-compose, use the following command: `docker-compose up --remove-orphans --build`.
-  - If you need to just start client or api, append the name of what you need to build (ex. `docker-compose up --remove-orphans --build api` if you just need the api).
-- To clean the containers, use the following command: `docker-compose down --rmi local -v --remove-orphans`.
-
-If you need to run the images directly without docker-compose, you will need the following commands:
-
-- First build the image: `docker build --tag fem:1.0 .`
-- Once image is built successfully run it with: `docker run --publish 4200:4200 --name fem fem:1.0`
-
-> NOTE: the `-f` flag may be needed when running an image named something other that `Dockerfile`.
-
-https://github.com/mgechev
-https://github.com/mgechev/angular-performance-checklist
-
-
-useful commnads for builds:
-
-    "dep-graph": "nx dep-graph",
-    "build:stats": "ng build --stats-json", 
-    "analyze": "webpack-bundle-analyzer dist/apps/dashboard/stats.json",
-    
-    and build for production: add --prod flag
